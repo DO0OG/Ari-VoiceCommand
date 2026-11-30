@@ -42,7 +42,7 @@ Ari is an **open-source AI voice assistant for Windows**. Call it with a wake wo
 | **Extensions** | Add features with plugins, `SKILL.md` skills, and MCP servers. |
 | **Remote commands** | Send commands from Telegram accounts you allow. Off by default. |
 | **Character** | A desktop character shows what Ari is doing and how it feels, and speaks up when something happens. |
-| **Proactive alerts** | Warns you first when the battery drops below 20% while unplugged or the system drive has less than 10 GB free. Turn on the morning briefing and Ari tells you today's remaining scheduled tasks at the time you set, optionally with today's Google Calendar events and the weather (all off by default). |
+| **Proactive alerts** | Warns you first when the battery drops below 20% while unplugged or the system drive has less than 10 GB free (on by default). Turn on the morning briefing and Ari tells you today's remaining scheduled tasks at the time you set, optionally with today's Google Calendar events and the weather (the briefing and both additions are off by default). |
 | **Confirmation before risky actions** | Shutdown, restart, sending Gmail, and overwriting an existing file ask for your confirmation first. In text chat, turn on the `📋` button in the chat window to see the plan for a multi-step task and approve it before it runs (off by default). |
 | **Name and tone** | Set the name Ari uses for you and the reply tone in RP Settings. Leave them empty to add nothing. |
 | **Languages** | Korean, English, Japanese |
