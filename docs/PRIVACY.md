@@ -31,7 +31,7 @@ Features marked "on by default" are active in a new installation. Features that 
 ### Language model (LLM)
 
 - Sends: to the provider you select, your messages, recent conversation history, the character and system prompt settings, tool definitions, and the results of tools the model called. Images are sent when an image-analysis tool is used (`vision_enabled`, on by default). A separate request that asks the model to suggest memories from your message is also sent (`fact_extraction_suggestions_enabled`, on by default).
-- Address and tone: the name you want Ari to call you and the reply tone you set in Settings → `RP 설정` (`user_address_name`, `user_reply_tone`) are added to the instructions sent to the provider. Both are empty by default, and nothing is added while they are empty. Do not enter personal information.
+- Address and tone: the name you want Ari to call you and the reply tone you set in Settings → `RP Settings` (`user_address_name`, `user_reply_tone`) are added to the instructions sent to the provider. Both are empty by default, and nothing is added while they are empty. Do not enter personal information.
 - Providers: Groq, OpenAI, Anthropic, Mistral AI, Google Gemini, OpenRouter, NVIDIA NIM, Ollama (a server on your own PC, `http://localhost:11434` by default), and OpenAI-compatible servers you add yourself.
 - Default: the default provider is Groq, which requires an API key. Without a key, no LLM request is made. With a key, a lightweight connection warm-up request (a model list request, no message content) may be sent to the provider when listening starts (`llm_prewarm_enabled`).
 - Turn off: do not enter API keys, or choose Ollama for processing on your own PC.
@@ -72,7 +72,7 @@ These run only when you ask for something that needs them. The exception is the 
 - Web pages: Ari can fetch public web pages you or the model choose, and can drive a browser to visit sites. Fetching web pages accepts only public addresses, but browser automation can open localhost and private addresses.
 - Image generation: off by default (`image_generation_enabled`). When on, the prompt is sent to OpenAI with your API key.
 - Google Calendar and Gmail: off by default (`google_calendar_enabled`). When you connect a Google account, Ari signs in with OAuth in your browser and calls Google's Calendar and Gmail APIs when you ask for them. Use the disconnect action in the agent settings to sign out.
-- Morning briefing: off by default (`morning_briefing_enabled`). Once a day, at the time you set, Ari speaks today's remaining scheduled tasks from your PC. If you also turn on `morning_briefing_include_calendar` (needs `google_calendar_enabled`), today's events are requested from Google Calendar for your local date. If you turn on `morning_briefing_include_weather`, the weather is requested the same way as a weather question without a city (`ipapi.co` and `api.open-meteo.com`). These lookups happen without a request from you at that time, and each is off by default. Only the date of the last briefing is saved; event titles and weather text are not. The summary is spoken aloud, so if you use a cloud TTS provider, the text, including scheduled task names and event titles, is sent to that provider.
+- Morning briefing: off by default (`morning_briefing_enabled`). Once a day, at the time you set, Ari speaks today's remaining scheduled tasks from your PC. If you also turn on `morning_briefing_include_calendar` (needs `google_calendar_enabled`), today's events are requested from Google Calendar for your local date. If you turn on `morning_briefing_include_weather`, the weather is requested the same way as a weather question without a city (`ipapi.co` and `api.open-meteo.com`). These lookups happen without a request from you at that time, and each is off by default. Only the time of the last briefing is saved; event titles and weather text are not. The summary is spoken aloud, so if you use a cloud TTS provider, the text, including scheduled task names and event titles, is sent to that provider.
 
 ### Downloads you start
 
@@ -165,7 +165,7 @@ Ari는 Windows 데스크톱 프로그램입니다. 이 프로젝트는 사용자
 - 웹 페이지: 사용자나 모델이 고른 공개 웹 페이지를 가져오고, 브라우저를 조작해 사이트를 방문할 수 있습니다. 웹 페이지 가져오기는 공개 주소만 허용하지만, 브라우저 자동화는 로컬·사설 주소도 열 수 있습니다.
 - 이미지 생성: 기본 꺼짐(`image_generation_enabled`). 켜면 프롬프트를 사용자의 API 키로 OpenAI에 보냅니다.
 - Google 캘린더와 Gmail: 기본 꺼짐(`google_calendar_enabled`). Google 계정을 연결하면 브라우저에서 OAuth로 로그인하고, 요청할 때 Google 캘린더·Gmail API를 호출합니다. 에이전트 설정에서 연결 해제로 로그아웃할 수 있습니다.
-- 아침 요약: 기본 꺼짐(`morning_briefing_enabled`). 정한 시각에 하루 한 번 PC에 있는 오늘 남은 예약 작업을 말합니다. `morning_briefing_include_calendar`(`google_calendar_enabled`도 필요)를 켜면 현지 날짜의 오늘 일정을 Google 캘린더에 요청하고, `morning_briefing_include_weather`를 켜면 도시를 말하지 않은 날씨 질문과 같은 방식(`ipapi.co`, `api.open-meteo.com`)으로 날씨를 요청합니다. 이 조회는 그 시각에 사용자의 요청 없이 이루어지며 각각 기본 꺼짐입니다. 마지막 요약 날짜만 저장하고 일정 제목과 날씨 문장은 저장하지 않습니다. 요약은 음성으로 읽히므로, 클라우드 TTS를 쓰면 예약 작업 이름과 일정 제목을 포함한 문장이 그 TTS 제공자에게 전송됩니다.
+- 아침 요약: 기본 꺼짐(`morning_briefing_enabled`). 정한 시각에 하루 한 번 PC에 있는 오늘 남은 예약 작업을 말합니다. `morning_briefing_include_calendar`(`google_calendar_enabled`도 필요)를 켜면 현지 날짜의 오늘 일정을 Google 캘린더에 요청하고, `morning_briefing_include_weather`를 켜면 도시를 말하지 않은 날씨 질문과 같은 방식(`ipapi.co`, `api.open-meteo.com`)으로 날씨를 요청합니다. 이 조회는 그 시각에 사용자의 요청 없이 이루어지며 각각 기본 꺼짐입니다. 마지막으로 요약한 시각만 저장하고 일정 제목과 날씨 문장은 저장하지 않습니다. 요약은 음성으로 읽히므로, 클라우드 TTS를 쓰면 예약 작업 이름과 일정 제목을 포함한 문장이 그 TTS 제공자에게 전송됩니다.
 
 ### 사용자가 시작하는 내려받기
 
@@ -219,7 +219,7 @@ Ari は Windows 用のデスクトッププログラムです。このプロジ�
 ### 言語モデル(LLM)
 
 - 送るもの: 選択したプロバイダーに、ユーザーのメッセージ、最近の会話履歴、キャラクターとシステムプロンプトの設定、ツール定義、モデルが呼び出したツールの結果を送ります。画像解析ツールを使うと画像も送ります(`vision_enabled`、初期状態でオン)。メッセージから記憶する内容の候補を提案させる別のリクエストも送ります(`fact_extraction_suggestions_enabled`、初期状態でオン)。
-- 呼び名と話し方: 設定 → `RP 설정` で決めた呼び名と返答の話し方(`user_address_name`、`user_reply_tone`)は、プロバイダーに送る指示文に含まれます。初期値はどちらも空で、空のあいだは何も追加しません。個人情報は入力しないでください。
+- 呼び名と話し方: 設定 → `RP設定` で決めた呼び名と返答の話し方(`user_address_name`、`user_reply_tone`)は、プロバイダーに送る指示文に含まれます。初期値はどちらも空で、空のあいだは何も追加しません。個人情報は入力しないでください。
 - プロバイダー: Groq、OpenAI、Anthropic、Mistral AI、Google Gemini、OpenRouter、NVIDIA NIM、Ollama(お使いの PC 上のサーバー、初期値は `http://localhost:11434`)、自分で追加した OpenAI 互換サーバー。
 - 初期設定: 既定のプロバイダーは Groq で、API キーが必要です。キーがなければ LLM へのリクエストは行いません。キーがある場合、聞き取りの開始時に接続のウォームアップ用リクエスト(モデル一覧の取得、メッセージ内容なし)をプロバイダーに送ることがあります(`llm_prewarm_enabled`)。
 - オフにする方法: API キーを入力しないか、お使いの PC で処理する Ollama を選んでください。
@@ -260,7 +260,7 @@ Ari は Windows 用のデスクトッププログラムです。このプロジ�
 - ウェブページ: ユーザーやモデルが選んだ公開ウェブページを取得し、ブラウザーを操作してサイトを訪問することがあります。ウェブページの取得は公開アドレスのみ許可しますが、ブラウザー自動化ではローカルアドレスやプライベートアドレスも開けます。
 - 画像生成: 初期状態でオフ(`image_generation_enabled`)。オンにすると、プロンプトをユーザーの API キーで OpenAI に送ります。
 - Google カレンダーと Gmail: 初期状態でオフ(`google_calendar_enabled`)。Google アカウントを接続すると、ブラウザーで OAuth によりサインインし、依頼に応じて Google のカレンダーと Gmail の API を呼び出します。エージェント設定の接続解除でサインアウトできます。
-- 朝の要約: 初期状態でオフ(`morning_briefing_enabled`)。設定した時刻に 1 日 1 回、PC にある今日の残りの予約タスクを読み上げます。`morning_briefing_include_calendar`(`google_calendar_enabled` も必要)をオンにすると、現地の日付の今日の予定を Google カレンダーに要求し、`morning_briefing_include_weather` をオンにすると、都市名を指定しない天気の質問と同じ方法(`ipapi.co`、`api.open-meteo.com`)で天気を要求します。これらの取得はその時刻にユーザーの依頼なしで行われ、それぞれ初期状態でオフです。保存するのは最後に要約した日付だけで、予定のタイトルと天気の文章は保存しません。要約は音声で読み上げられるため、クラウド TTS を使うと、予約タスク名と予定のタイトルを含む文章がその TTS プロバイダーに送信されます。
+- 朝の要約: 初期状態でオフ(`morning_briefing_enabled`)。設定した時刻に 1 日 1 回、PC にある今日の残りの予約タスクを読み上げます。`morning_briefing_include_calendar`(`google_calendar_enabled` も必要)をオンにすると、現地の日付の今日の予定を Google カレンダーに要求し、`morning_briefing_include_weather` をオンにすると、都市名を指定しない天気の質問と同じ方法(`ipapi.co`、`api.open-meteo.com`)で天気を要求します。これらの取得はその時刻にユーザーの依頼なしで行われ、それぞれ初期状態でオフです。保存するのは最後に要約した日時だけで、予定のタイトルと天気の文章は保存しません。要約は音声で読み上げられるため、クラウド TTS を使うと、予約タスク名と予定のタイトルを含む文章がその TTS プロバイダーに送信されます。
 
 ### ユーザーが開始するダウンロード
 
